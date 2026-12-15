@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucía Blázquez Carranza — Game Designer &amp; Production Artist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            viking: ['Cinzel', 'serif'],
+          },
+          colors: {
+            ink: '#18151C',
+            muted: '#5E5866',
+            surface: '#F8F7FA',
+            plum: {
+              DEFAULT: '#8B3D88',
+              hover: '#733070',
+              light: '#F6ECF6',
+              soft: '#A855A4'
+            },
+            nano: {
+              abyss: '#080A0F',
+              slate: '#12161F',
+              stone: '#1B2230',
+              bronze: '#8C4A32',
+              copper: '#A65E3E',
+              cyan: '#3CE6D8',
+              cyanSoft: '#229E94',
+              rust: '#992B2B',
+              bone: '#D6D0C4',
+              ash: '#8A8D96'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #18151C;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .project-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 44px -16px rgba(24, 21, 28, 0.09);
+    }
+
+    .viking-frame {
+      background-color: #080A0F;
+      border: 2px solid #8C4A32;
+      box-shadow:
+        inset 0 0 0 4px #080A0F,
+        inset 0 0 0 5px rgba(166, 94, 62, 0.45),
+        0 25px 60px -12px rgba(0, 0, 0, 0.85);
+    }
+
+    .viking-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: #A65E3E;
+      pointer-events: none;
+    }
+    .viking-corner.tl { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; }
+    .viking-corner.tr { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; }
+    .viking-corner.bl { bottom: 8px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; }
+    .viking-corner.br { bottom: 8px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; }
+
+    .runic-glow {
+      text-shadow: 0 0 14px rgba(60, 230, 216, 0.45);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DFD9E4;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8B3D88;
+    }
+  </style>
+</head>
+<body class="bg-white text-ink antialiased selection:bg-plum selection:text-white">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-neutral-100">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-plum group-hover:scale-125 transition-transform"></span>
+        <span class="font-display font-bold text-lg tracking-tight text-ink">Lucía Blázquez Carranza</span>
+      </a>
+      <nav class="flex items-center gap-5 sm:gap-8 text-sm font-medium text-muted">
+        <a href="#proyectos" class="hover:text-plum transition-colors">Proyectos</a>
+        <a href="#sobre-mi" class="hover:text-plum transition-colors hidden sm:inline">Sobre mí</a>
+        <a href="#contacto" class="px-4 py-2 rounded-full bg-plum hover:bg-plum-hover text-white transition-colors">
+          Contacto
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="inicio" class="pt-14 pb-10 sm:pt-20 sm:pb-14 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-plum-light text-plum text-xs font-semibold tracking-wide mb-5">
+          Portfolio &middot; Production Artist &amp; Game Design
+        </span>
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] tracking-tight text-ink leading-[1.1] mb-5">
+          Arte de producción, diseño de personajes y desarrollo visual.
+        </h1>
+        <p class="text-base sm:text-lg text-muted leading-relaxed mb-7">
+          Selección de trabajos realizados durante mis prácticas en estudio, piezas personales de desarrollo visual, modelado de personajes y próximos objetivos creativos.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#proyectos" class="px-6 py-3 rounded-full bg-ink hover:bg-plum text-white text-sm font-semibold transition-colors">
+            Explorar los 4 bloques
+          </a>
+          <span class="text-xs text-muted">
+            Haz clic en cada tarjeta para abrir su galería de slides
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos" class="py-8 sm:py-12 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between pb-6 border-b border-neutral-100 mb-10">
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-ink">Proyectos y Etapas</h2>
+        <span class="text-xs font-medium text-muted">4 bloques seleccionados</span>
+      </div>
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10"></div>
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="py-16 sm:py-20 px-5 sm:px-8 bg-surface mt-14">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-plum block mb-2">Sobre mí</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink leading-tight">
+          Versatilidad artística entre producción 2D, pixel art y modelado.
+        </h2>
+      </div>
+      <div class="lg:col-span-7 space-y-6">
+        <p class="text-base text-muted leading-relaxed">
+          Soy Lucía Blázquez Carranza, artista de producción y diseñadora de videojuegos. Mi experiencia combina el trabajo en equipo dentro de estudios reales —como mis prácticas en <strong>Runic Dices Entertainment</strong> para <em>Nanokings</em>— con proyectos propios donde exploro estilos estilizados, narrativa visual y diseño integral de personajes.
+        </p>
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-ink mb-3">Pipeline &amp; Herramientas</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-ink">Aseprite / Pixel Art</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-ink">Blender</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-ink">ZBrush</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-ink">Substance Painter</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-ink">Procreate / Photoshop</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-neutral-200/80 text-xs font-medium text-ink">Unity &amp; Unreal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacto" class="py-16 sm:py-20 px-5 sm:px-8 bg-white border-t border-neutral-100">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-8">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-plum block mb-2">Contacto</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mb-2">
+          ¿Colaboramos en tu próximo juego?
+        </h2>
+        <p class="text-sm text-muted">
+          Abierta a oportunidades como Production Artist, Character Artist o Game Designer.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button onclick="copyEmail()" class="px-5 py-3 rounded-full bg-plum hover:bg-plum-hover text-white text-sm font-semibold transition-colors flex items-center gap-2">
+          <span>luciablca7@gmail.com</span>
+          <span id="copy-label" class="px-2 py-0.5 rounded-full bg-white/20 text-[11px]">Copiar</span>
+        </button>
+        <a href="#inicio" class="px-4 py-3 rounded-full bg-surface hover:bg-neutral-200/70 text-ink text-sm font-medium transition-colors">
+          Subir &uarr;
+        </a>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto mt-12 pt-6 border-t border-neutral-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <p>&copy; 2026 Lucía Blázquez Carranza. Portfolio de Videojuegos.</p>
+      <div class="flex items-center gap-5">
+        <a href="https://www.artstation.com/leahrte" target="_blank" rel="noopener noreferrer" class="hover:text-plum transition-colors">ArtStation</a>
+        <a href="https://www.linkedin.com/in/lucia-blazquez-954b91257" target="_blank" rel="noopener noreferrer" class="hover:text-plum transition-colors">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="standard-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/70 backdrop-blur-sm opacity-0 transition-opacity duration-200">
+    <div id="standard-modal-panel" class="bg-white w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl p-5 sm:p-8 shadow-2xl relative transform scale-95 transition-transform duration-200">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+            <span id="std-badge" class="px-3 py-0.5 rounded-full bg-plum-light text-plum text-xs font-semibold"></span>
+            <span id="std-subtitle" class="text-xs font-medium text-muted"></span>
+          </div>
+          <h3 id="std-title" class="font-display font-bold text-2xl sm:text-3xl text-ink"></h3>
+        </div>
+        <button onclick="closeStandardModal()" class="w-10 h-10 rounded-full bg-surface hover:bg-plum hover:text-white text-ink flex items-center justify-center transition-colors shrink-0" aria-label="Cerrar">
+          &#10005;
+        </button>
+      </div>
+      <div id="std-slides-wrapper">
+        <div class="relative rounded-2xl overflow-hidden bg-surface border border-neutral-200/80 aspect-[16/10]">
+          <div id="std-slide-stage" class="w-full h-full flex items-center justify-center"></div>
+          <button id="std-prev-btn" onclick="prevStdSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 hover:bg-plum hover:text-white text-ink shadow-md flex items-center justify-center transition-colors z-10" aria-label="Anterior">
+            &#8592;
+          </button>
+          <button id="std-next-btn" onclick="nextStdSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 hover:bg-plum hover:text-white text-ink shadow-md flex items-center justify-center transition-colors z-10" aria-label="Siguiente">
+            &#8594;
+          </button>
+          <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 text-ink text-xs font-semibold shadow-sm z-10">
+            <span id="std-slide-counter">1 / 1</span>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <p id="std-slide-caption" class="text-sm text-ink font-medium"></p>
+          <span id="std-keyboard-hint" class="text-xs text-muted shrink-0">Teclas &larr; &rarr; para pasar</span>
+        </div>
+        <div id="std-thumbnails" class="grid grid-cols-3 sm:grid-cols-5 gap-3 mt-5 pt-5 border-t border-neutral-100"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="nanokings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md opacity-0 transition-opacity duration-200">
+    <div id="nanokings-modal-panel" class="viking-frame w-full max-w-5xl max-h-[94vh] overflow-y-auto rounded-2xl p-5 sm:p-8 relative transform scale-95 transition-transform duration-200 text-nano-bone">
+      <span class="viking-corner tl"></span>
+      <span class="viking-corner tr"></span>
+      <span class="viking-corner bl"></span>
+      <span class="viking-corner br"></span>
+      <div class="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-nano-bronze/40">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5 mb-2">
+            <span class="px-3 py-0.5 rounded bg-nano-stone border border-nano-bronze/60 text-nano-cyan text-xs font-semibold tracking-wider uppercase">
+              Prácticas en Runic Dices Entertainment
+            </span>
+            <span class="text-xs text-nano-ash font-medium">Production Artist</span>
+          </div>
+          <h3 class="font-viking font-bold text-2xl sm:text-4xl tracking-wider text-nano-cyan runic-glow uppercase">
+            NANOKINGS
+          </h3>
+          <p class="text-xs sm:text-sm text-nano-bone/80 mt-1">
+            Recopilación completa de assets, sprites, entornos y arte de producción realizados durante mi etapa en el estudio.
+          </p>
+        </div>
+        <button onclick="closeNanokingsModal()" class="w-10 h-10 rounded-lg bg-nano-stone border border-nano-bronze/70 hover:border-nano-cyan hover:text-nano-cyan text-nano-bone flex items-center justify-center transition-colors shrink-0" aria-label="Cerrar galería Nanokings">
+          &#10005;
+        </button>
+      </div>
+      <div class="relative rounded-xl overflow-hidden bg-nano-slate border-2 border-nano-bronze/60 aspect-[16/9]">
+        <div id="nano-slide-stage" class="w-full h-full flex items-center justify-center"></div>
+        <button onclick="prevNanoSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-nano-abyss/90 border border-nano-bronze hover:border-nano-cyan text-nano-cyan shadow-lg flex items-center justify-center transition-colors" aria-label="Anterior">
+          &#8592;
+        </button>
+        <button onclick="nextNanoSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg bg-nano-abyss/90 border border-nano-bronze hover:border-nano-cyan text-nano-cyan shadow-lg flex items-center justify-center transition-colors" aria-label="Siguiente">
+          &#8594;
+        </button>
+        <div class="absolute bottom-3 right-3 px-3.5 py-1 rounded bg-nano-abyss/90 border border-nano-bronze/70 text-nano-cyan font-viking text-xs font-bold tracking-widest">
+          <span id="nano-slide-counter">1 / 10</span>
+        </div>
+      </div>
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <p id="nano-slide-caption" class="text-sm text-nano-bone font-medium"></p>
+        <span class="text-[11px] text-nano-ash italic shrink-0">
+          &copy; Runic Dices Entertainment &middot; *Title logo not my creation
+        </span>
+      </div>
+      <div class="mt-6 pt-5 border-t border-nano-bronze/35">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-viking uppercase tracking-widest text-nano-copper font-semibold">
+            Todas las piezas de producción (<span id="nano-total-count">10</span>)
+          </span>
+          <span class="text-[11px] text-nano-ash">Usa &larr; &rarr; o haz clic en cualquier miniatura</span>
+        </div>
+        <div id="nano-thumbnails" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-full bg-ink text-white text-xs font-medium shadow-lg flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-plum-soft"></span>
+      <span id="toast-msg">Copiado al portapapeles</span>
+    </div>
+  </div>
+
+  <script>
+    const IMAGE_EXTENSIONS = ['webp', 'gif', 'png', 'jpg', 'jpeg', 'avif'];
+    const VIDEO_EXTENSIONS = ['mp4', 'webm', 'mov', 'ogg'];
+
+    const PROJECT_BLOCKS = [
+      {
+        id: 'nanokings',
+        folder: 'img/nanokings',
+        files: [
+          'nanokings-0.webp',
+          'nanokings-1.webp',
+          'nanokings-2.webp',
+          'nanokings-3.webp',
+          'nanokings-animations.mp4',
+          'nanokings-ui.mp4',
+          'NK_Enemy_Zhorak_IdleAnimation.gif',
+          'NK_Enemy_Zhorak_WalkAnimationBig.gif',
+          'ZhorakAnimations_BellySlide.gif',
+          'ZhorakAnimations_Death.gif'
+        ],
+        theme: 'viking',
+        title: 'Nanokings',
+        badge: 'Prácticas en Runic Dices',
+        subtitle: 'Production Artist · Pixel Art & Assets',
+        summary: 'Trabajo de arte de producción realizado durante mis prácticas en Runic Dices Entertainment: sprites, props, escenarios y elementos visuales del universo nórdico.',
+        coverSvg: `<svg viewBox="0 0 800 500" class="w-full h-full object-cover"><rect width="800" height="500" fill="#080A0F"/><rect x="14" y="14" width="772" height="472" fill="none" stroke="#8C4A32" stroke-width="3"/><text x="400" y="265" text-anchor="middle" fill="#3CE6D8" font-family="Cinzel, serif" font-size="44" font-weight="800" letter-spacing="8">NANOKINGS</text></svg>`,
+        slides: []
+      },
+      {
+        id: 'arcane',
+        folder: 'img/arcane',
+        files: [
+          'lucia-blazquez-render.webp'
+        ],
+        theme: 'standard',
+        title: 'Arcane Style',
+        badge: 'Proyecto Propio',
+        subtitle: 'Visual Development · Hand-Painted & Iluminación',
+        summary: 'Exploración estilizada inspirada en la dirección de arte pictórica: pincelada expresiva, iluminación dramática y texturas pintadas a mano.',
+        coverSvg: `<svg viewBox="0 0 800 500" class="w-full h-full object-cover"><rect width="800" height="500" fill="#281C30"/></svg>`,
+        slides: []
+      },
+      {
+        id: 'myka',
+        folder: 'img/myka',
+        files: [
+          'rendered.webp',
+          'myka-3.webp',
+          'myka-turn.mp4'
+        ],
+        theme: 'standard',
+        title: 'Myka - A Letter from the Dead',
+        badge: 'Diseño de Personaje',
+        subtitle: 'Proyecto Propio · Concept Art, Modelado & Turntable',
+        summary: 'Desarrollo completo de personaje protagonista: render posado con sus props (carta lacrada, paquete y compañero), hoja de diseño ortográfico y turntable 360° con wireframe.',
+        coverSvg: `<svg viewBox="0 0 800 500" class="w-full h-full object-cover"><rect width="800" height="500" fill="#ECEEEB"/></svg>`,
+        slides: []
+      },
+      {
+        id: 'futuro',
+        folder: 'img/others',
+        files: [
+          'APOTHECARY.png',
+          'APOTHECARY-2.png',
+          'APOTHECARY-3.jpg',
+          'LYENZ.png'
+        ],
+        theme: 'standard',
+        title: 'Planes a Futuro',
+        badge: 'Próximos Proyectos & Concept',
+        subtitle: 'Apothecary, Lyenz y nuevas exploraciones visuales',
+        summary: 'Proyectos en desarrollo y próximas metas creativas: diseño de entornos, personajes y universos propios como Apothecary y Lyenz.',
+        coverSvg: `<svg viewBox="0 0 800 500" class="w-full h-full object-cover"><rect width="800" height="500" fill="#F8F7FA"/></svg>`,
+        slides: []
+      }
+    ];
+
+    function formatFileCaption(filename, index) {
+      const base = filename.replace(/\.[^/.]+$/, '');
+      const clean = base.replace(/[-_]+/g, ' ').trim();
+      const label = clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : `Pieza ${index + 1}`;
+      const num = String(index + 1).padStart(2, '0');
+      return `${num}. ${label}`;
+    }
+
+    function applyFilesToBlock(block, fileList) {
+      const parsed = fileList
+        .map(raw => {
+          const cleanName = raw.replace(/^.*[\/]/, '').trim();
+          if (!cleanName) return null;
+          const ext = cleanName.split('.').pop().toLowerCase();
+          const isImage = IMAGE_EXTENSIONS.includes(ext);
+          const isVideo = VIDEO_EXTENSIONS.includes(ext);
+          if (!isImage && !isVideo) return null;
+          return {
+            name: cleanName,
+            path: `${block.folder}/${cleanName}`,
+            isImage,
+            isVideo
+          };
+        })
+        .filter(Boolean);
+
+      if (parsed.length === 0) return;
+
+      const explicitCover = parsed.find(f => f.isImage && /^cover\./i.test(f.name));
+      const firstImage = parsed.find(f => f.isImage);
+      const chosenCover = explicitCover || firstImage || parsed[0];
+
+      if (chosenCover.isImage) {
+        block.coverImage = chosenCover.path;
+        block.coverVideo = null;
+      } else if (chosenCover.isVideo) {
+        block.coverVideo = chosenCover.path;
+        block.coverImage = null;
+      }
+
+      block.slides = parsed.map((file, idx) => {
+        const slide = {
+          caption: formatFileCaption(file.name, idx),
+          svg: block.coverSvg
+        };
+        if (file.isVideo) {
+          slide.video = file.path;
+        } else {
+          slide.image = file.path;
+        }
+        return slide;
+      });
+    }
+
+    PROJECT_BLOCKS.forEach(block => {
+      if (block.folder && Array.isArray(block.files) && block.files.length > 0) {
+        applyFilesToBlock(block, block.files);
+      }
+    });
+
+    const projectsGrid = document.getElementById('projects-grid');
+
+    function renderProjectBlocks() {
+      projectsGrid.innerHTML = '';
+
+      PROJECT_BLOCKS.forEach(block => {
+        const isViking = block.theme === 'viking';
+
+        const card = document.createElement('article');
+        card.className = `project-card group cursor-pointer bg-white rounded-3xl overflow-hidden border ${
+          isViking ? 'border-nano-bronze/40 hover:border-nano-bronze' : 'border-neutral-100 hover:border-plum/30'
+        }`;
+
+        const coverWrapper = document.createElement('div');
+        coverWrapper.className = 'relative aspect-[16/10] bg-surface overflow-hidden';
+
+        const zoomInner = document.createElement('div');
+        zoomInner.className = 'w-full h-full transform group-hover:scale-[1.03] transition-transform duration-500 ease-out';
+
+        if (block.coverImage) {
+          const img = document.createElement('img');
+          img.src = block.coverImage;
+          img.alt = block.title;
+          img.className = 'w-full h-full object-cover';
+          img.onerror = () => {
+            zoomInner.innerHTML = block.coverSvg;
+          };
+          zoomInner.appendChild(img);
+        } else if (block.coverVideo) {
+          const vid = document.createElement('video');
+          vid.src = block.coverVideo;
+          vid.autoplay = true;
+          vid.loop = true;
+          vid.muted = true;
+          vid.playsInline = true;
+          vid.className = 'w-full h-full object-cover';
+          vid.onerror = () => {
+            zoomInner.innerHTML = block.coverSvg;
+          };
+          zoomInner.appendChild(vid);
+        } else {
+          zoomInner.innerHTML = block.coverSvg;
+        }
+
+        coverWrapper.appendChild(zoomInner);
+
+        const badgesDiv = document.createElement('div');
+        badgesDiv.className = 'absolute bottom-3.5 right-3.5 flex items-center gap-2';
+        badgesDiv.innerHTML = `
+          <span class="px-3 py-1 rounded-full ${
+            isViking
+              ? 'bg-nano-abyss/90 border border-nano-bronze/70 text-nano-cyan'
+              : 'bg-white/95 text-ink'
+          } text-xs font-semibold shadow-sm">
+            ${block.slides.length} ${block.slides.length === 1 ? 'pieza' : 'piezas'}
+          </span>
+        `;
+        coverWrapper.appendChild(badgesDiv);
+
+        const bodyDiv = document.createElement('div');
+        bodyDiv.className = 'p-6 sm:p-7';
+        bodyDiv.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold ${isViking ? 'text-nano-bronze' : 'text-plum'}">
+              ${block.badge}
+            </span>
+            <span class="text-xs text-muted">${block.subtitle}</span>
+          </div>
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-ink group-hover:text-plum transition-colors mb-2">
+            ${block.title}
+          </h3>
+          <p class="text-sm text-muted leading-relaxed">
+            ${block.summary}
+          </p>
+        `;
+
+        card.appendChild(coverWrapper);
+        card.appendChild(bodyDiv);
+
+        card.addEventListener('click', () => {
+          if (block.theme === 'viking') {
+            openNanokingsModal(block);
+          } else {
+            openStandardModal(block);
+          }
+        });
+
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    function createSlideNode(slide, altText, isThumbnail = false) {
+      const holder = document.createElement('div');
+      holder.className = 'w-full h-full flex items-center justify-center relative';
+
+      if (slide.video) {
+        if (isThumbnail) {
+          holder.innerHTML = `
+            <div class="w-full h-full bg-[#2E2A35] text-white flex flex-col items-center justify-center gap-1">
+              <span class="w-7 h-7 rounded-full bg-plum flex items-center justify-center text-xs">&#9654;</span>
+              <span class="text-[10px] font-bold tracking-wider uppercase">Vídeo</span>
+            </div>
+          `;
+        } else {
+          const video = document.createElement('video');
+          video.src = slide.video;
+          video.autoplay = true;
+          video.loop = true;
+          video.muted = true;
+          video.playsInline = true;
+          video.controls = true;
+          video.className = 'w-full h-full object-contain bg-[#18181C]';
+          video.onerror = () => {
+            holder.innerHTML = slide.svg || '';
+          };
+          holder.appendChild(video);
+        }
+        return holder;
+      }
+
+      if (slide.image) {
+        const img = document.createElement('img');
+        img.src = slide.image;
+        img.alt = altText;
+        img.className = isThumbnail
+          ? 'w-full h-full object-cover'
+          : 'w-full h-full object-contain bg-black/5';
+        img.onerror = () => {
+          holder.innerHTML = slide.svg || '';
+        };
+        holder.appendChild(img);
+        return holder;
+      }
+
+      holder.innerHTML = slide.svg || '';
+      return holder;
+    }
+
+    const nanoModal = document.getElementById('nanokings-modal');
+    const nanoPanel = document.getElementById('nanokings-modal-panel');
+    const nanoStage = document.getElementById('nano-slide-stage');
+    const nanoCaption = document.getElementById('nano-slide-caption');
+    const nanoCounter = document.getElementById('nano-slide-counter');
+    const nanoThumbnails = document.getElementById('nano-thumbnails');
+    const nanoTotalCount = document.getElementById('nano-total-count');
+
+    let nanoBlock = null;
+    let nanoIndex = 0;
+
+    function openNanokingsModal(block) {
+      nanoBlock = block;
+      nanoIndex = 0;
+      nanoTotalCount.textContent = block.slides.length;
+      updateNanoDisplay();
+
+      nanoModal.classList.remove('hidden');
+      nanoModal.classList.add('flex');
+      requestAnimationFrame(() => {
+        nanoModal.classList.remove('opacity-0');
+        nanoPanel.classList.remove('scale-95');
+        nanoPanel.classList.add('scale-100');
+      });
+    }
+
+    function updateNanoDisplay() {
+      if (!nanoBlock) return;
+      const slide = nanoBlock.slides[nanoIndex];
+      nanoStage.innerHTML = '';
+      nanoStage.appendChild(createSlideNode(slide, slide.caption, false));
+      nanoCaption.textContent = slide.caption;
+      nanoCounter.textContent = `${nanoIndex + 1} / ${nanoBlock.slides.length}`;
+
+      nanoThumbnails.innerHTML = '';
+      nanoBlock.slides.forEach((item, idx) => {
+        const active = idx === nanoIndex;
+        const btn = document.createElement('button');
+        btn.className = `relative aspect-[16/10] rounded-lg overflow-hidden border-2 transition-all ${
+          active
+            ? 'border-nano-cyan ring-2 ring-nano-cyan/30 opacity-100'
+            : 'border-nano-bronze/40 opacity-60 hover:opacity-100'
+        }`;
+        btn.appendChild(createSlideNode(item, `Nanokings ${idx + 1}`, true));
+        btn.addEventListener('click', () => {
+          nanoIndex = idx;
+          updateNanoDisplay();
+        });
+        nanoThumbnails.appendChild(btn);
+      });
+    }
+
+    function nextNanoSlide() {
+      if (!nanoBlock) return;
+      nanoIndex = (nanoIndex + 1) % nanoBlock.slides.length;
+      updateNanoDisplay();
+    }
+
+    function prevNanoSlide() {
+      if (!nanoBlock) return;
+      nanoIndex = (nanoIndex - 1 + nanoBlock.slides.length) % nanoBlock.slides.length;
+      updateNanoDisplay();
+    }
+
+    function closeNanokingsModal() {
+      const activeVideo = nanoStage.querySelector('video');
+      if (activeVideo) activeVideo.pause();
+
+      nanoModal.classList.add('opacity-0');
+      nanoPanel.classList.remove('scale-100');
+      nanoPanel.classList.add('scale-95');
+      setTimeout(() => {
+        nanoModal.classList.add('hidden');
+        nanoModal.classList.remove('flex');
+        nanoBlock = null;
+      }, 200);
+    }
+
+    nanoModal.addEventListener('click', (e) => {
+      if (e.target === nanoModal) closeNanokingsModal();
+    });
+
+    const stdModal = document.getElementById('standard-modal');
+    const stdPanel = document.getElementById('standard-modal-panel');
+    const stdStage = document.getElementById('std-slide-stage');
+    const stdCaption = document.getElementById('std-slide-caption');
+    const stdCounter = document.getElementById('std-slide-counter');
+    const stdThumbnails = document.getElementById('std-thumbnails');
+    const stdPrevBtn = document.getElementById('std-prev-btn');
+    const stdNextBtn = document.getElementById('std-next-btn');
+    const stdKeyboardHint = document.getElementById('std-keyboard-hint');
+
+    let stdBlock = null;
+    let stdIndex = 0;
+
+    function openStandardModal(block) {
+      stdBlock = block;
+      stdIndex = 0;
+
+      document.getElementById('std-badge').textContent = block.badge;
+      document.getElementById('std-subtitle').textContent = block.subtitle;
+      document.getElementById('std-title').textContent = block.title;
+
+      const hasMultiple = block.slides.length > 1;
+      stdPrevBtn.style.display = hasMultiple ? 'flex' : 'none';
+      stdNextBtn.style.display = hasMultiple ? 'flex' : 'none';
+      stdKeyboardHint.style.display = hasMultiple ? 'inline' : 'none';
+      stdThumbnails.style.display = hasMultiple ? 'grid' : 'none';
+
+      updateStdDisplay();
+
+      stdModal.classList.remove('hidden');
+      stdModal.classList.add('flex');
+      requestAnimationFrame(() => {
+        stdModal.classList.remove('opacity-0');
+        stdPanel.classList.remove('scale-95');
+        stdPanel.classList.add('scale-100');
+      });
+    }
+
+    function updateStdDisplay() {
+      if (!stdBlock) return;
+      const slide = stdBlock.slides[stdIndex];
+      stdStage.innerHTML = '';
+      stdStage.appendChild(createSlideNode(slide, slide.caption, false));
+      stdCaption.textContent = slide.caption;
+      stdCounter.textContent = `${stdIndex + 1} / ${stdBlock.slides.length}`;
+
+      stdThumbnails.innerHTML = '';
+      if (stdBlock.slides.length > 1) {
+        stdBlock.slides.forEach((item, idx) => {
+          const active = idx === stdIndex;
+          const btn = document.createElement('button');
+          btn.className = `relative aspect-[16/10] rounded-xl overflow-hidden border-2 transition-all ${
+            active
+              ? 'border-plum ring-2 ring-plum/20 opacity-100'
+              : 'border-transparent opacity-60 hover:opacity-100'
+          }`;
+          btn.appendChild(createSlideNode(item, `${stdBlock.title} ${idx + 1}`, true));
+          btn.addEventListener('click', () => {
+            stdIndex = idx;
+            updateStdDisplay();
+          });
+          stdThumbnails.appendChild(btn);
+        });
+      }
+    }
+
+    function nextStdSlide() {
+      if (!stdBlock || stdBlock.slides.length <= 1) return;
+      stdIndex = (stdIndex + 1) % stdBlock.slides.length;
+      updateStdDisplay();
+    }
+
+    function prevStdSlide() {
+      if (!stdBlock || stdBlock.slides.length <= 1) return;
+      stdIndex = (stdIndex - 1 + stdBlock.slides.length) % stdBlock.slides.length;
+      updateStdDisplay();
+    }
+
+    function closeStandardModal() {
+      const activeVideo = stdStage.querySelector('video');
+      if (activeVideo) activeVideo.pause();
+
+      stdModal.classList.add('opacity-0');
+      stdPanel.classList.remove('scale-100');
+      stdPanel.classList.add('scale-95');
+      setTimeout(() => {
+        stdModal.classList.add('hidden');
+        stdModal.classList.remove('flex');
+        stdBlock = null;
+      }, 200);
+    }
+
+    stdModal.addEventListener('click', (e) => {
+      if (e.target === stdModal) closeStandardModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!nanoModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeNanokingsModal();
+        if (e.key === 'ArrowRight') nextNanoSlide();
+        if (e.key === 'ArrowLeft') prevNanoSlide();
+      } else if (!stdModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeStandardModal();
+        if (e.key === 'ArrowRight') nextStdSlide();
+        if (e.key === 'ArrowLeft') prevStdSlide();
+      }
+    });
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2500);
+    }
+
+    function copyEmail() {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'luciablca7@gmail.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const label = document.getElementById('copy-label');
+      label.textContent = '¡Copiado!';
+      showToast('Correo copiado al portapapeles');
+      setTimeout(() => { label.textContent = 'Copiar'; }, 2200);
+    }
+
+    window.onload = function () {
+      renderProjectBlocks();
+    };
+  </script>
+</body>
+</html>
